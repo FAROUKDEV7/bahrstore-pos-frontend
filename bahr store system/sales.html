@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>المبيعات - Bahr Store</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Start Navbar -->
+    <div class="navbar">
+        <div class="menu-icon" onclick="toggleMenu()">&#9776;</div>
+        <div class="links">
+            <ul>
+                <li><button id="logoutBtn" >تسجيل الخروج</button></li>
+                <li><a href="products.html">اضافة منتج</a></li>
+                <li><a href="stores.html">المخازن</a></li>
+                <li><a href="scan.html">البيع</a></li>
+                <li><a href="sales.html">المبيعات</a></li>
+                <li><a href="traderBills.html">فواتيري</a></li>
+            </ul>
+        </div>
+        <h2><a href="index.html">BAHR STORE</a></h2>
+    </div>
+    <!-- End Navbar -->
+
+    <div class="bahrStoreSystem">
+
+        <!-- Start Head -->
+        <div class="head">
+            <div class="mainTitle">
+                <h2> سجــــل المـبـيـعـــات</h2>
+            </div>
+        </div>
+        <!-- End Head -->
+
+        <!-- Start Search -->
+        <div style="text-align:center; margin-bottom:12px;">
+            <input type="text" id="searchInput" placeholder="بحــث باسم العميــل أو رقــم العميــل أو اسم المنتــج">
+        </div>
+        <!-- End Search -->
+
+
+        <!-- Start Table -->
+        <table id="salesTable" style="width:100%; border-collapse:collapse;">
+            <thead>
+                <tr>
+                    <th>اسم العميل</th>
+                    <th>رقم العميل</th>
+                    <th>التاريخ</th>
+                    <th>الوقت</th>
+                    <th>المنتجات</th>
+                    <th>الخصـــم</th>
+                    <th>الإجمالي</th>
+                    <th>إجراءات</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <!-- End Table -->
+
+        <div class="totalBox" id="totalSales" style="margin-top:12px; font-weight:bold; text-align:center;">إجمالي المبيعات: 0 جنيه</div>
+
+        <div style="text-align:center; margin-top:12px;">
+          <button id="clearSalesBtn" class="btn-delete">مسح سجل المبيعات</button>
+        </div>
+    </div>
+
+    <!-- Start Edit Window -->
+    <div class="edit-modal" id="editModal" role="dialog" aria-modal="true">
+        <h3>تعديل الفاتورة</h3>
+
+        <div style="margin-bottom:8px;">
+            <label class="small">اسم العميل</label>
+            <input type="text" id="editCustomerName" placeholder="اسم العميل">
+        </div>
+
+        <div style="margin-bottom:8px;">
+            <label class="small">رقم العميل</label>
+            <input type="text" id="editCustomerPhone" placeholder="رقم العميل">
+        </div>
+
+        <hr>
+
+        <div>
+            <h4 style="margin:8px 0; color: #555;">المنتجات</h4>
+            <div id="editItemsContainer"></div>
+        </div>
+
+        <div style="margin-top:8px;">
+            <label class="small">إضافة منتج من المخزون المتاح</label>
+            <div style="display:flex; gap:8px; margin-top:6px;">
+              <select id="addProductSelect" style="flex:1; padding:6px;"></select>
+              <input type="number" id="addProductQty" value="1" min="1" style="width:80px; padding:6px; text-align:center;">
+              <button id="addProductBtn" class="btn">إضافة</button>
+            </div>
+            <div class="small" id="addHint" style="margin-top:6px; color:#666;">ستظهر هنا المنتجات المتاحة؛ لا يمكن إضافة أكثر من المتاح.</div>
+        </div>
+
+        <hr>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+            <div id="totalPreview" style="font-weight:bold; color:#0174a5;">إجمالي الفاتورة: 0</div>
+            <div class="controls">
+              <button id="printEditBtn" class="btn btn-print">طباعة</button>
+              <button id="saveEditBtn" class="btn btn-save"> حفظ</button>
+              <button id="closeEditBtn" class="btn btn-cancel">إغلاق</button>
+            </div>
+        </div>
+    </div>
+    <!-- End Edit Window -->
+
+
+    <!-- Start Hide Print Area -->
+    <div id="printArea" style="display:none;"></div>
+    <!-- Start Hide Print Area -->
+
+    <!-- Scroll Button -->
+    <div id="btnScroll">^</div>
+    <!-- End Scroll Button -->
+
+  <script src="js/sales.js"></script>
+
+</body>
+</html>

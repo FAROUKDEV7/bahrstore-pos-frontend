@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>البيع - Bahr Store</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Start Navbar -->
+    <div class="navbar">
+      <div class="menu-icon" onclick="toggleMenu()">&#9776;</div>
+        <div class="links">
+            <ul>
+                <li><button id="logoutBtn" >تسجيل الخروج</button></li>
+                <li><a href="products.html">اضافة منتج</a></li>
+                <li><a href="stores.html">المخازن</a></li>
+                <li><a href="scan.html">البيع</a></li>
+                <li><a href="sales.html">المبيعات</a></li>
+                <li><a href="traderBills.html">فواتيري</a></li>
+            </ul>
+        </div>
+        <h2><a href="index.html">BAHR STORE</a></h2>
+    </div>
+    <!-- End Navbar -->
+
+    <div class="bahrStoreSystem">
+
+          <!-- Start Scan Product -->
+          <div class="scan">
+              <h3 style="text-align:center">Scan Product</h3>
+              <video id="video" autoplay playsinline></video>
+              <canvas id="canvas" style="display:none"></canvas>
+          </div>
+          <!-- End Scan Product -->
+
+          <!-- Start Inputs Info Pro And Client -->
+          <div id="manual">
+              <input id="manualInput" placeholder="فحص id" />
+              <input id="customerName" placeholder="اسم العميل" style="margin-top:10px;" />
+              <input id="customerPhone" placeholder="رقم العميل" style="margin-top:10px;" />
+              <label for="discountInput">الخصم:</label>
+              <input type="number" id="discountInput" value="0">
+              <div class="btnScan" style="display:flex;gap:10px;margin-top:10px;">
+                <button id="manualBtn">اضــافة المـنتــج</button>
+                <button id="finishBtn">إنهـــاء الفاتــورة</button>
+                <button id="undoBtn" title="حذف آخر إضافة">حــذف اخــر منتــج</button>
+              </div>
+          <!-- End Inputs Info Pro And Client -->
+
+          </div>
+          
+          <p id="result">انــتظــار الاســكــان...</p>
+
+    </div>
+    
+    <!-- Start Toast Message -->
+    <div id="toast"></div>
+    <!-- End Toast Message -->
+
+  <script src="https://cdn.jsdelivr.net/npm/jsqr/dist/jsQR.min.js"></script>
+  <script src="js/scan.js"></script>
+</body>
+</html>
